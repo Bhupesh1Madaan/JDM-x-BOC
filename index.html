@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JDM x BOC — Podcasts & Media</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --pink: #f9b8cc;
+            --pink-light: #fde8ef;
+            --pink-mid: #f4a0bc;
+            --pink-deep: #e87faa;
+            --white: #ffffff;
+            --off-white: #fdf7f9;
+            --text-dark: #1a0a10;
+            --text-mid: #4a2535;
+            --text-soft: #9c6070;
+            --border: #f0c8d5;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--off-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* CURSOR */
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--pink-deep);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s ease, background 0.2s;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid var(--pink-deep);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transition: transform 0.25s ease;
+            transform: translate(-50%, -50%);
+            opacity: 0.6;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 60px;
+            background: rgba(253, 247, 249, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 4px;
+            color: var(--text-dark);
+            text-decoration: none;
+            cursor: none;
+        }
+
+        .nav-logo span {
+            color: var(--pink-deep);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.2s;
+            cursor: none;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--pink-deep);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink-deep);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--text-dark) !important;
+            color: var(--white) !important;
+            padding: 10px 24px !important;
+            border-radius: 2px;
+            font-size: 12px !important;
+            letter-spacing: 2px;
+        }
+
+        .nav-cta:hover {
+            background: var(--pink-deep) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding-top: 90px;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--pink-deep);
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--pink-deep);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(52px, 6vw, 86px);
+            font-weight: 900;
+            line-height: 1.05;
+            color: var(--text-dark);
+            margin-bottom: 28px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--pink-deep);
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-soft);
+            max-width: 420px;
+            margin-bottom: 44px;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 16px 36px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: none;
+            border-radius: 2px;
+            transition: background 0.25s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--pink-deep);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-dark);
+            padding: 15px 36px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1.5px solid var(--text-dark);
+            cursor: none;
+            border-radius: 2px;
+            transition: all 0.25s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--pink-deep);
+            color: var(--pink-deep);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            margin-top: 60px;
+            display: flex;
+            gap: 44px;
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            color: var(--text-dark);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .stat-num span {
+            color: var(--pink-deep);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            margin-top: 4px;
+        }
+
+        .hero-right {
+            position: relative;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+        }
+
+        .blob1 {
+            width: 400px;
+            height: 400px;
+            background: var(--pink-mid);
+            top: 10%;
+            left: 10%;
+            animation: blobFloat 8s ease-in-out infinite;
+        }
+
+        .blob2 {
+            width: 300px;
+            height: 300px;
+            background: var(--pink-deep);
+            bottom: 15%;
+            right: 5%;
+            animation: blobFloat 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes blobFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1)
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.05)
+            }
+        }
+
+        .hero-card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 4px;
+            padding: 40px;
+            max-width: 340px;
+            box-shadow: 0 20px 80px rgba(232, 127, 170, 0.2);
+            animation: cardIn 1s ease 0.3s both;
+            cursor: none;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .card-tag {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--pink-deep);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .card-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .card-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink-mid), var(--pink-deep));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .floating-pill {
+            position: absolute;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 10px 18px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-mid);
+            box-shadow: 0 8px 24px rgba(232, 127, 170, 0.15);
+            white-space: nowrap;
+        }
+
+        .pill1 {
+            top: 18%;
+            left: 6%;
+            animation: pillFloat 5s ease-in-out infinite;
+        }
+
+        .pill2 {
+            top: 32%;
+            right: 4%;
+            animation: pillFloat 7s ease-in-out infinite reverse;
+        }
+
+        .pill3 {
+            bottom: 22%;
+            left: 8%;
+            animation: pillFloat 6s ease-in-out infinite 1s;
+        }
+
+        @keyframes pillFloat {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        .pill-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            margin-right: 7px;
+            background: var(--pink-deep);
+        }
+
+        /* TICKER */
+        .ticker-bar {
+            background: var(--text-dark);
+            padding: 13px 0;
+            overflow: hidden;
+            border-top: 2px solid var(--pink-deep);
+        }
+
+        .ticker-inner {
+            display: flex;
+            gap: 60px;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+
+        .ticker-inner:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes ticker {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .ticker-item {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .ticker-item strong {
+            color: var(--pink);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 60px;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-eyebrow {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--pink-deep);
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--pink-deep);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 4vw, 52px);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--text-dark);
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--pink-deep);
+        }
+
+        /* PODCASTS */
+        .podcasts-section {
+            background: var(--white);
+        }
+
+        .podcasts-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 24px;
+        }
+
+        .podcast-card {
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            cursor: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .podcast-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(232, 127, 170, 0.22);
+        }
+
+        .podcast-card.large {
+            grid-row: span 2;
+        }
+
+        .podcast-thumb {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .podcast-card.large .podcast-thumb {
+            height: 320px;
+        }
+
+        .podcast-card:not(.large) .podcast-thumb {
+            height: 160px;
+        }
+
+        .podcast-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .pc1 {
+            background: linear-gradient(145deg, #fce4ec, #f8bbd0)
+        }
+
+        .pc2 {
+            background: linear-gradient(145deg, #f3e5f5, #e1bee7)
+        }
+
+        .pc3 {
+            background: linear-gradient(145deg, #fce4ec, #ffcdd2)
+        }
+
+        .pc4 {
+            background: linear-gradient(145deg, #e8f5e9, #c8e6c9)
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 10, 16, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .podcast-card:hover .play-overlay {
+            background: rgba(26, 10, 16, 0.35);
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.3s, transform 0.3s;
+            border: none;
+            cursor: none;
+        }
+
+        .podcast-card:hover .play-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .podcast-info {
+            padding: 20px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: none;
+        }
+
+        .podcast-info.dark-card {
+            background: var(--text-dark);
+            border-color: transparent;
+        }
+
+        .podcast-info.dark-card .pod-title {
+            color: var(--white);
+        }
+
+        .podcast-info.dark-card .pod-meta {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .pod-cat {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--pink-deep);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .pod-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .podcast-card.large .pod-title {
+            font-size: 24px;
+        }
+
+        .pod-meta {
+            font-size: 12px;
+            color: var(--text-soft);
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .pod-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+
+        /* CATEGORIES */
+        .categories-section {
+            background: var(--off-white);
+        }
+
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .cat-card {
+            padding: 36px 28px;
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            background: var(--white);
+            cursor: none;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cat-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--pink-deep);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(232, 127, 170, 0.15);
+            border-color: var(--pink);
+        }
+
+        .cat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .cat-emoji {
+            font-size: 36px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .cat-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .cat-count {
+            font-size: 12px;
+            color: var(--text-soft);
+            letter-spacing: 1px;
+        }
+
+        .cat-arrow {
+            position: absolute;
+            right: 24px;
+            bottom: 24px;
+            font-size: 18px;
+            color: var(--border);
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .cat-card:hover .cat-arrow {
+            color: var(--pink-deep);
+            transform: translate(4px, -4px);
+        }
+
+        /* ARTICLES */
+        .articles-section {
+            background: var(--white);
+        }
+
+        .articles-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-row {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 24px;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: none;
+            transition: padding 0.2s;
+        }
+
+        .article-row:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .article-row:hover {
+            padding-left: 12px;
+        }
+
+        .article-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 52px;
+            color: var(--border);
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .article-row:hover .article-num {
+            color: var(--pink-light);
+        }
+
+        .article-cat {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--pink-deep);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.35;
+            margin-bottom: 8px;
+            transition: color 0.2s;
+        }
+
+        .article-row:hover .article-title {
+            color: var(--pink-deep);
+        }
+
+        .article-meta {
+            font-size: 12px;
+            color: var(--text-soft);
+            display: flex;
+            gap: 12px;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 110px;
+        }
+
+        .sidebar-block {
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 32px;
+            margin-bottom: 28px;
+        }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .trending-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: none;
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+        }
+
+        .trend-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            color: var(--pink-light);
+            line-height: 1;
+            min-width: 24px;
+        }
+
+        .trend-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .newsletter-form input {
+            padding: 14px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            background: var(--white);
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s;
+            cursor: text;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--pink-deep);
+        }
+
+        .btn-subscribe {
+            background: var(--pink-deep);
+            color: var(--white);
+            padding: 14px;
+            border: none;
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: none;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-subscribe:hover {
+            background: var(--text-dark);
+            transform: translateY(-1px);
+        }
+
+        /* ABOUT */
+        .about-strip {
+            background: var(--text-dark);
+            padding: 100px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 4vw, 56px);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .about-title em {
+            font-style: italic;
+            color: var(--pink);
+        }
+
+        .about-text {
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+            margin-bottom: 36px;
+        }
+
+        .about-right {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .about-feature {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .about-feature:hover {
+            border-color: var(--pink);
+            background: rgba(249, 184, 204, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .feature-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .feature-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--off-white);
+            padding: 60px 60px 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 4px;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .footer-brand-name span {
+            color: var(--pink-deep);
+        }
+
+        .footer-desc {
+            font-size: 13px;
+            color: var(--text-soft);
+            line-height: 1.8;
+            max-width: 260px;
+        }
+
+        .footer-col-title {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            font-size: 14px;
+            color: var(--text-soft);
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--pink-deep);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: var(--text-soft);
+            background: var(--white);
+        }
+
+        .social-btn:hover {
+            border-color: var(--pink-deep);
+            background: var(--pink-deep);
+            color: var(--white);
+        }
+
+        /* MUSIC PLAYER */
+        .music-player {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 10px 20px 10px 10px;
+            box-shadow: 0 8px 40px rgba(232, 127, 170, 0.25);
+            transition: transform 0.3s;
+        }
+
+        .music-player:hover {
+            transform: translateY(-2px);
+        }
+
+        .play-pause-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--text-dark);
+            border: none;
+            cursor: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .play-pause-btn:hover {
+            background: var(--pink-deep);
+            transform: scale(1.08);
+        }
+
+        .play-pause-btn svg {
+            fill: white;
+            width: 16px;
+            height: 16px;
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .music-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .music-sub {
+            font-size: 10px;
+            color: var(--text-soft);
+            letter-spacing: 1px;
+        }
+
+        .music-waves {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+            height: 18px;
+        }
+
+        .wave-bar {
+            width: 3px;
+            background: var(--pink-deep);
+            border-radius: 2px;
+            animation: waveAnim 0.8s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(1) {
+            animation-delay: 0s
+        }
+
+        .wave-bar:nth-child(2) {
+            animation-delay: 0.15s
+        }
+
+        .wave-bar:nth-child(3) {
+            animation-delay: 0.3s
+        }
+
+        .wave-bar:nth-child(4) {
+            animation-delay: 0.45s
+        }
+
+        @keyframes waveAnim {
+
+            0%,
+            100% {
+                height: 4px
+            }
+
+            50% {
+                height: 16px
+            }
+        }
+
+        .music-waves.paused .wave-bar {
+            animation-play-state: paused;
+            height: 4px;
+        }
+
+        /* HERO ANIM */
+        .hero-left>* {
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        .hero-eyebrow {
+            animation-delay: .1s
+        }
+
+        .hero-title {
+            animation-delay: .25s
+        }
+
+        .hero-desc {
+            animation-delay: .4s
+        }
+
+        .hero-btns {
+            animation-delay: .55s
+        }
+
+        .hero-stats {
+            animation-delay: .7s
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ══════════════════ MODAL ══════════════════ */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: rgba(10, 4, 7, 0.88);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 6px;
+            width: 100%;
+            max-width: 880px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(32px) scale(0.97);
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 40px 120px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-backdrop.open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            padding: 28px 36px 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .modal-tag {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--pink-deep);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.25;
+            max-width: 680px;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border: 1.5px solid var(--border);
+            border-radius: 50%;
+            background: transparent;
+            cursor: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--text-soft);
+            transition: all 0.2s;
+            margin-top: 2px;
+        }
+
+        .modal-close:hover {
+            border-color: var(--pink-deep);
+            color: var(--pink-deep);
+            background: var(--pink-light);
+            transform: rotate(90deg);
+        }
+
+        .modal-video-wrap {
+            margin: 22px 36px 0;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #0a0407;
+            position: relative;
+            aspect-ratio: 16/9;
+        }
+
+        .modal-video-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .modal-playlist {
+            padding: 22px 36px 32px;
+        }
+
+        .playlist-label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: none;
+            transition: padding-left 0.2s;
+        }
+
+        .playlist-item:last-child {
+            border-bottom: none;
+        }
+
+        .playlist-item:hover {
+            padding-left: 8px;
+        }
+
+        .playlist-thumb {
+            width: 68px;
+            height: 46px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pt1 {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0)
+        }
+
+        .pt2 {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9)
+        }
+
+        .pt3 {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2)
+        }
+
+        .pt4 {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb)
+        }
+
+        .pt5 {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7)
+        }
+
+        .playlist-item-play {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .playlist-thumb:hover .playlist-item-play {
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .playlist-item-play svg {
+            opacity: 0;
+            transition: opacity 0.2s;
+            fill: white;
+            width: 14px;
+            height: 14px;
+        }
+
+        .playlist-thumb:hover .playlist-item-play svg {
+            opacity: 1;
+        }
+
+        .playlist-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .playlist-cat {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--pink-deep);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .playlist-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .playlist-meta {
+            font-size: 11px;
+            color: var(--text-soft);
+            margin-top: 3px;
+        }
+
+        .playlist-dur {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            color: var(--border);
+            flex-shrink: 0;
+        }
+
+        .playlist-item.active .playlist-title {
+            color: var(--pink-deep);
+        }
+
+        .playlist-item.active .playlist-dur {
+            color: var(--pink-deep);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:1100px) {
+            nav {
+                padding: 18px 32px
+            }
+
+            section,
+            .about-strip {
+                padding: 80px 32px
+            }
+
+            footer {
+                padding: 50px 32px 24px
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto
+            }
+
+            .hero-left {
+                padding: 100px 32px 60px
+            }
+
+            .hero-right {
+                display: none
+            }
+
+            .podcasts-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .podcast-card.large {
+                grid-column: span 2
+            }
+
+            .cats-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .articles-layout {
+                grid-template-columns: 1fr
+            }
+
+            .about-strip {
+                grid-template-columns: 1fr;
+                gap: 40px
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .modal-header,
+            .modal-video-wrap,
+            .modal-playlist {
+                padding-left: 20px;
+                padding-right: 20px
+            }
+        }
+
+        @media(max-width:640px) {
+            .nav-links {
+                display: none
+            }
+
+            .podcasts-grid {
+                grid-template-columns: 1fr
+            }
+
+            .podcast-card.large {
+                grid-column: span 1
+            }
+
+            .cats-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="clickSound" preload="auto">
+        <source src="fahh.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- ══════════ MODAL ══════════ -->
+    <div class="modal-backdrop" id="modalBackdrop" onclick="handleBackdropClick(event)">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-tag" id="modalTag">🏏 Cricket</div>
+                    <div class="modal-title" id="modalTitle">Loading...</div>
+                </div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-video-wrap">
+                <iframe id="modalIframe" src=""
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="modal-playlist">
+                <div class="playlist-label">More Episodes</div>
+
+                <div class="playlist-item"
+                    onclick="switchVideo(this,'https://www.youtube.com/embed/PKtnafFtfEo?autoplay=1','🏏 Cricket','IPL 2024 — Top Moments & Best Innings Breakdown')">
+                    <div class="playlist-thumb pt1">🏏<div class="playlist-item-play"><svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21" />
+                            </svg></div>
+                    </div>
+                    <div class="playlist-info">
+                        <div class="playlist-cat">🏏 Cricket</div>
+                        <div class="playlist-title">IPL 2024 — Top Moments & Best Innings Breakdown</div>
+                        <div class="playlist-meta">JDM × BOC · Full Analysis</div>
+                    </div>
+                    <div class="playlist-dur">56M</div>
+                </div>
+
+                <div class="playlist-item"
+                    onclick="switchVideo(this,'https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1','🌍 Geopolitics','Russia-Ukraine & the New World Power Balance')">
+                    <div class="playlist-thumb pt2">🌍<div class="playlist-item-play"><svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21" />
+                            </svg></div>
+                    </div>
+                    <div class="playlist-info">
+                        <div class="playlist-cat">🌍 Geopolitics</div>
+                        <div class="playlist-title">Russia-Ukraine & the New World Power Balance</div>
+                        <div class="playlist-meta">JDM × BOC · Deep Dive</div>
+                    </div>
+                    <div class="playlist-dur">48M</div>
+                </div>
+
+                <div class="playlist-item"
+                    onclick="switchVideo(this,'https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1','🥊 MMA','UFC 300 Full Breakdown — Who Really Won?')">
+                    <div class="playlist-thumb pt3">🥊<div class="playlist-item-play"><svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21" />
+                            </svg></div>
+                    </div>
+                    <div class="playlist-info">
+                        <div class="playlist-cat">🥊 MMA</div>
+                        <div class="playlist-title">UFC 300 Full Breakdown — Who Really Won?</div>
+                        <div class="playlist-meta">JDM × BOC · Fight Night</div>
+                    </div>
+                    <div class="playlist-dur">44M</div>
+                </div>
+
+                <div class="playlist-item"
+                    onclick="switchVideo(this,'https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1','🏍️ Motors','Supra vs GTR — The Eternal JDM Debate')">
+                    <div class="playlist-thumb pt4">🏍️<div class="playlist-item-play"><svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21" />
+                            </svg></div>
+                    </div>
+                    <div class="playlist-info">
+                        <div class="playlist-cat">🏍️ Motors</div>
+                        <div class="playlist-title">Supra vs GTR — The Eternal JDM Debate</div>
+                        <div class="playlist-meta">JDM × BOC · Car Talk</div>
+                    </div>
+                    <div class="playlist-dur">33M</div>
+                </div>
+
+                <div class="playlist-item"
+                    onclick="switchVideo(this,'https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1','💪 Fitness','Train Like a Fighter — Full Science Breakdown')">
+                    <div class="playlist-thumb pt5">💪<div class="playlist-item-play"><svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21" />
+                            </svg></div>
+                    </div>
+                    <div class="playlist-info">
+                        <div class="playlist-cat">💪 Fitness</div>
+                        <div class="playlist-title">Train Like a Fighter — Full Science Breakdown</div>
+                        <div class="playlist-meta">JDM × BOC · Training Series</div>
+                    </div>
+                    <div class="playlist-dur">38M</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo">JDM <span>×</span> BOC</a>
+        <ul class="nav-links">
+            <li><a href="#"
+                    onclick="openModal('🎙️ Podcasts','All Episodes — JDM × BOC','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1');return false;">Podcasts</a>
+            </li>
+            <li><a href="#"
+                    onclick="openModal('🏏 Cricket','Cricket Deep Dives & Live Analysis','https://www.youtube.com/embed/PKtnafFtfEo?autoplay=1');return false;">Cricket</a>
+            </li>
+            <li><a href="#"
+                    onclick="openModal('🌍 Geopolitics','The World Order Explained — JDM × BOC','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1');return false;">Geopolitics</a>
+            </li>
+            <li><a href="#"
+                    onclick="openModal('⚽ Sports','All Sports Coverage — JDM × BOC','https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1');return false;">Sports</a>
+            </li>
+            <li><a href="#"
+                    onclick="openModal('📰 Articles','Editorial — JDM × BOC','https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1');return false;">Articles</a>
+            </li>
+            <li><a href="#" class="nav-cta"
+                    onclick="openModal('📬 Subscribe','Join the JDM × BOC Community — Free','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1');return false;">Subscribe</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <div class="hero-eyebrow">JDM × BOC Media</div>
+            <h1 class="hero-title">No Cap.<br />No Filter.<br /><em>Just Facts.</em></h1>
+            <p class="hero-desc">Unfiltered podcasts, hard-hitting journalism and raw analysis — on cricket, football,
+                MMA, geopolitics, motors and everything real men actually talk about.</p>
+            <div class="hero-btns">
+                <button class="btn-primary"
+                    onclick="openModal('🎙️ Latest Episode','India vs China: New Cold War & South Asia\'s Future','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1')">Watch
+                    Now</button>
+                <button class="btn-outline"
+                    onclick="openModal('📰 Articles','Best of JDM × BOC Editorial','https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1')">Read
+                    Articles</button>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num">120<span>+</span></div>
+                    <div class="stat-label">Episodes</div>
+                </div>
+                <div>
+                    <div class="stat-num">50<span>k</span></div>
+                    <div class="stat-label">Listeners</div>
+                </div>
+                <div>
+                    <div class="stat-num">8</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div
+                style="width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;">
+                <div class="hero-blob blob1"></div>
+                <div class="hero-blob blob2"></div>
+                <div class="floating-pill pill1"><span class="pill-dot"></span>🎙️ New Episode Live</div>
+                <div class="floating-pill pill2"><span class="pill-dot"></span>🏏 IPL 2025 Special</div>
+                <div class="floating-pill pill3"><span class="pill-dot"></span>🥊 UFC 300 Breakdown</div>
+                <div class="hero-card"
+                    onclick="openModal('🔥 Featured','India vs China: The New Cold War','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1')">
+                    <div class="card-tag">🔥 Featured Podcast</div>
+                    <div class="card-headline">India's Strategic Moves: The New World Order</div>
+                    <div class="card-meta">
+                        <div class="card-avatar">J</div><span>JDM × BOC</span><span>·</span><span>58 min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-bar">
+        <div class="ticker-inner">
+            <span class="ticker-item">🏏 <strong>Cricket</strong> — IPL 2025 Season Preview</span>
+            <span class="ticker-item">🌍 <strong>Geopolitics</strong> — BRICS Expansion Deep Dive</span>
+            <span class="ticker-item">⚽ <strong>Football</strong> — UCL Semi-Finals Breakdown</span>
+            <span class="ticker-item">🥊 <strong>MMA</strong> — UFC 300 Full Recap</span>
+            <span class="ticker-item">🏍️ <strong>Motors</strong> — JDM vs Euro: Which Reigns Supreme</span>
+            <span class="ticker-item">💪 <strong>Fitness</strong> — Train Like a Pro Fighter</span>
+            <span class="ticker-item">🔥 <strong>Hot Take</strong> — Pakistan vs India: Off The Pitch</span>
+            <span class="ticker-item">🏏 <strong>Cricket</strong> — IPL 2025 Season Preview</span>
+            <span class="ticker-item">🌍 <strong>Geopolitics</strong> — BRICS Expansion Deep Dive</span>
+            <span class="ticker-item">⚽ <strong>Football</strong> — UCL Semi-Finals Breakdown</span>
+            <span class="ticker-item">🥊 <strong>MMA</strong> — UFC 300 Full Recap</span>
+            <span class="ticker-item">🏍️ <strong>Motors</strong> — JDM vs Euro: Which Reigns Supreme</span>
+            <span class="ticker-item">💪 <strong>Fitness</strong> — Train Like a Pro Fighter</span>
+            <span class="ticker-item">🔥 <strong>Hot Take</strong> — Pakistan vs India: Off The Pitch</span>
+        </div>
+    </div>
+
+    <!-- PODCASTS -->
+    <section class="podcasts-section" id="podcasts">
+        <div class="section-header">
+            <div class="section-eyebrow">Fresh Episodes</div>
+            <h2 class="section-title">Latest <em>Podcasts</em></h2>
+        </div>
+        <div class="podcasts-grid">
+
+            <div class="podcast-card large"
+                onclick="openModal('🌍 Geopolitics','India vs China: The New Cold War & What It Means for South Asia','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1')">
+                <div class="podcast-thumb">
+                    <div class="podcast-bg pc1">🌍</div>
+                    <div class="play-overlay"><button class="play-btn"><svg width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="#e87faa" stroke-width="2.5">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg></button></div>
+                </div>
+                <div class="podcast-info dark-card">
+                    <div class="pod-cat">🌍 Geopolitics</div>
+                    <div class="pod-title">India vs China: The New Cold War & What It Means for South Asia</div>
+                    <div class="pod-meta"><span>Episode 42</span><span class="pod-dot"></span><span>58 min</span><span
+                            class="pod-dot"></span><span>2 days ago</span></div>
+                </div>
+            </div>
+
+            <div class="podcast-card"
+                onclick="openModal('🏏 Cricket','Breaking Down IPL 2025: Who\'s the Dark Horse?','https://www.youtube.com/embed/PKtnafFtfEo?autoplay=1')">
+                <div class="podcast-thumb">
+                    <div class="podcast-bg pc2">🏏</div>
+                    <div class="play-overlay"><button class="play-btn"><svg width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="#e87faa" stroke-width="2.5">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg></button></div>
+                </div>
+                <div class="podcast-info">
+                    <div class="pod-cat">🏏 Cricket</div>
+                    <div class="pod-title">Breaking Down IPL 2025: Who's the Dark Horse?</div>
+                    <div class="pod-meta"><span>Ep. 41</span><span class="pod-dot"></span><span>44 min</span></div>
+                </div>
+            </div>
+
+            <div class="podcast-card"
+                onclick="openModal('🥊 MMA','UFC 300 Full Breakdown — Who Actually Won?','https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1')">
+                <div class="podcast-thumb">
+                    <div class="podcast-bg pc3">🥊</div>
+                    <div class="play-overlay"><button class="play-btn"><svg width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="#e87faa" stroke-width="2.5">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg></button></div>
+                </div>
+                <div class="podcast-info">
+                    <div class="pod-cat">🥊 MMA & Combat Sports</div>
+                    <div class="pod-title">UFC 300 Full Breakdown — Who Actually Won?</div>
+                    <div class="pod-meta"><span>Ep. 40</span><span class="pod-dot"></span><span>52 min</span></div>
+                </div>
+            </div>
+
+            <div class="podcast-card"
+                onclick="openModal('🏍️ Motors','JDM Culture: Why Japanese Cars Rule the World','https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1')">
+                <div class="podcast-thumb">
+                    <div class="podcast-bg pc4">🏍️</div>
+                    <div class="play-overlay"><button class="play-btn"><svg width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="#e87faa" stroke-width="2.5">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg></button></div>
+                </div>
+                <div class="podcast-info">
+                    <div class="pod-cat">🏍️ Motors & JDM</div>
+                    <div class="pod-title">JDM Culture: Why Japanese Cars Rule the World</div>
+                    <div class="pod-meta"><span>Ep. 39</span><span class="pod-dot"></span><span>33 min</span></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section" id="categories">
+        <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+                <div class="section-eyebrow">Browse by Topic</div>
+                <h2 class="section-title">Our <em>Categories</em></h2>
+            </div>
+            <button class="btn-outline"
+                onclick="openModal('🎙️ All Categories','All Podcasts — JDM × BOC','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1')"
+                style="white-space:nowrap;">View All</button>
+        </div>
+        <div class="cats-grid">
+            <div class="cat-card"
+                onclick="openModal('🏏 Cricket','Cricket — JDM × BOC Deep Dives','https://www.youtube.com/embed/PKtnafFtfEo?autoplay=1')">
+                <span class="cat-emoji">🏏</span>
+                <div class="cat-name">Cricket</div>
+                <div class="cat-count">34 Episodes · 18 Articles</div>
+                <div class="cat-arrow">↗</div>
+            </div>
+            <div class="cat-card"
+                onclick="openModal('🌍 Geopolitics','World Affairs — JDM × BOC','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1')">
+                <span class="cat-emoji">🌍</span>
+                <div class="cat-name">Geopolitics</div>
+                <div class="cat-count">28 Episodes · 24 Articles</div>
+                <div class="cat-arrow">↗</div>
+            </div>
+            <div class="cat-card"
+                onclick="openModal('⚽ Football','Football Analysis — JDM × BOC','https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1')">
+                <span class="cat-emoji">⚽</span>
+                <div class="cat-name">Football</div>
+                <div class="cat-count">22 Episodes · 15 Articles</div>
+                <div class="cat-arrow">↗</div>
+            </div>
+            <div class="cat-card"
+                onclick="openModal('🥊 MMA & Combat','Combat Sports — JDM × BOC','https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1')">
+                <span class="cat-emoji">🥊</span>
+                <div class="cat-name">MMA & Combat</div>
+                <div class="cat-count">18 Episodes · 10 Articles</div>
+                <div class="cat-arrow">↗</div>
+            </div>
+            <div class="cat-card"
+                onclick="openModal('🏍️ Motors & JDM','Car Culture — JDM × BOC','https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1')">
+                <span class="cat-emoji">🏍️</span>
+                <div class="cat-name">Motors & JDM</div>
+                <div class="cat-count">16 Episodes · 12 Articles</div>
+                <div class="cat-arrow">↗</div>
+            </div>
+            <div class="cat-card"
+                onclick="openModal('📰 News & Politics','News Breakdown — JDM × BOC','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1')">
+                <span class="cat-emoji">📰</span>
+                <div class="cat-name">News & Politics</div>
+                <div class="cat-count">24 Episodes · 32 Articles</div>
+                <div class="cat-arrow">↗</div>
+            </div>
+            <div class="cat-card"
+                onclick="openModal('💪 Fitness','Training & Performance — JDM × BOC','https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1')">
+                <span class="cat-emoji">💪</span>
+                <div class="cat-name">Fitness</div>
+                <div class="cat-count">14 Episodes · 9 Articles</div>
+                <div class="cat-arrow">↗</div>
+            </div>
+            <div class="cat-card"
+                onclick="openModal('🎙️ Interviews','Exclusive Interviews — JDM × BOC','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1')">
+                <span class="cat-emoji">🎙️</span>
+                <div class="cat-name">Interviews</div>
+                <div class="cat-count">20 Episodes · 6 Articles</div>
+                <div class="cat-arrow">↗</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLES -->
+    <section class="articles-section" id="articles">
+        <div class="section-header">
+            <div class="section-eyebrow">Editorial</div>
+            <h2 class="section-title">Latest <em>Articles</em></h2>
+        </div>
+        <div class="articles-layout">
+            <div class="articles-list">
+                <div class="article-row"
+                    onclick="openModal('🌍 Geopolitics','BRICS Expansion: A New World Order or Old Politics Rebranded?','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1')">
+                    <div class="article-num">01</div>
+                    <div>
+                        <div class="article-cat">🌍 Geopolitics</div>
+                        <div class="article-title">BRICS Expansion: A New World Order or Old Politics Rebranded?</div>
+                        <div class="article-meta"><span>Mar 8, 2025</span><span>·</span><span>8 min read</span></div>
+                    </div>
+                </div>
+                <div class="article-row"
+                    onclick="openModal('🏏 Cricket','Rohit Sharma\'s Legacy — Will He Retire on Top?','https://www.youtube.com/embed/PKtnafFtfEo?autoplay=1')">
+                    <div class="article-num">02</div>
+                    <div>
+                        <div class="article-cat">🏏 Cricket</div>
+                        <div class="article-title">Rohit Sharma's Legacy — Will He Retire on Top?</div>
+                        <div class="article-meta"><span>Mar 6, 2025</span><span>·</span><span>6 min read</span></div>
+                    </div>
+                </div>
+                <div class="article-row"
+                    onclick="openModal('🥊 MMA','Conor vs Dustin 4: Why It Could Still Happen','https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1')">
+                    <div class="article-num">03</div>
+                    <div>
+                        <div class="article-cat">🥊 MMA</div>
+                        <div class="article-title">Conor vs Dustin 4: Why It Could Still Happen & Why It Matters</div>
+                        <div class="article-meta"><span>Mar 4, 2025</span><span>·</span><span>5 min read</span></div>
+                    </div>
+                </div>
+                <div class="article-row"
+                    onclick="openModal('🏍️ Motors','Toyota Supra vs Nissan GTR — The Eternal Debate Settled','https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1')">
+                    <div class="article-num">04</div>
+                    <div>
+                        <div class="article-cat">🏍️ Motors</div>
+                        <div class="article-title">Toyota Supra vs Nissan GTR — The Eternal Debate, Finally Settled
+                        </div>
+                        <div class="article-meta"><span>Mar 2, 2025</span><span>·</span><span>7 min read</span></div>
+                    </div>
+                </div>
+                <div class="article-row"
+                    onclick="openModal('🎯 Opinion','Why Young Indian Men Need to Think Globally — Now','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1')">
+                    <div class="article-num">05</div>
+                    <div>
+                        <div class="article-cat">🎯 Opinion</div>
+                        <div class="article-title">Why Young Indian Men Need to Think Globally — Starting Now</div>
+                        <div class="article-meta"><span>Feb 28, 2025</span><span>·</span><span>9 min read</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar">
+                <div class="sidebar-block">
+                    <div class="sidebar-title">Trending 🔥</div>
+                    <div class="trending-item"
+                        onclick="openModal('🔥 Trending','How Pakistan\'s Cricket Board Is Destroying Its Own Legacy','https://www.youtube.com/embed/PKtnafFtfEo?autoplay=1')">
+                        <div class="trend-num">1</div>
+                        <div class="trend-title">How Pakistan's Cricket Board Is Destroying Its Own Legacy</div>
+                    </div>
+                    <div class="trending-item"
+                        onclick="openModal('🌍 Trending','Gaza Ceasefire Talks — A Real Deep Analysis','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1')">
+                        <div class="trend-num">2</div>
+                        <div class="trend-title">Gaza Ceasefire Talks — A Real Deep Analysis</div>
+                    </div>
+                    <div class="trending-item"
+                        onclick="openModal('🏍️ Trending','Street Racing Culture — Is India Ready?','https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1')">
+                        <div class="trend-num">3</div>
+                        <div class="trend-title">Street Racing Culture — Is India Finally Ready for It?</div>
+                    </div>
+                </div>
+                <div class="sidebar-block">
+                    <div class="sidebar-title">Stay Updated</div>
+                    <p style="font-size:13px;color:var(--text-soft);line-height:1.7;margin-bottom:18px;">Raw takes, real
+                        analysis. Straight to your inbox. No spam, no BS.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email address" />
+                        <button class="btn-subscribe"
+                            onclick="openModal('📬 Subscribe','Join the JDM × BOC Family — Free','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1')">Subscribe
+                            Free</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <div class="about-strip" id="about">
+        <div>
+            <h2 class="about-title">Built for Guys<br />Who <em>Give a Damn</em></h2>
+            <p class="about-text">JDM × BOC is an independent media house for men who want more than clickbait. We talk
+                cricket, wars, motors, fights, geopolitics and the world as it actually is — no agenda, no filter, just
+                real talk from people who know their stuff.</p>
+            <button class="btn-primary"
+                onclick="openModal('🎙️ Our Story','Why We Started JDM × BOC','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1')">Watch
+                Our Story</button>
+        </div>
+        <div class="about-right">
+            <div class="about-feature">
+                <div class="feature-icon">🎙️</div>
+                <div>
+                    <div class="feature-title">Long-Form Podcasts</div>
+                    <div class="feature-text">No rushed takes. Every episode digs into the story behind the story, with
+                        no time limit.</div>
+                </div>
+            </div>
+            <div class="about-feature">
+                <div class="feature-icon">🥊</div>
+                <div>
+                    <div class="feature-title">Combat & Sports Coverage</div>
+                    <div class="feature-text">Cricket, Football, MMA, F1 — we break down everything with real technical
+                        depth.</div>
+                </div>
+            </div>
+            <div class="about-feature">
+                <div class="feature-icon">🌐</div>
+                <div>
+                    <div class="feature-title">Global Perspective</div>
+                    <div class="feature-text">Geopolitics explained for regular people. Wars, alliances, power plays —
+                        simplified but never dumbed down.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand-name">JDM <span>×</span> BOC</div>
+                <p class="footer-desc">Independent podcasts and journalism — cricket, combat, motors, geopolitics and
+                    the news that actually matters.</p>
+            </div>
+            <div>
+                <div class="footer-col-title">Listen</div>
+                <ul class="footer-links">
+                    <li><a href="#"
+                            onclick="openModal('🎙️ All Episodes','Every Episode — JDM × BOC','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1');return false;">All
+                            Episodes</a></li>
+                    <li><a href="#"
+                            onclick="openModal('🏏 Cricket','Cricket Podcast Series','https://www.youtube.com/embed/PKtnafFtfEo?autoplay=1');return false;">Cricket</a>
+                    </li>
+                    <li><a href="#"
+                            onclick="openModal('🌍 Geopolitics','World Affairs Series','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1');return false;">Geopolitics</a>
+                    </li>
+                    <li><a href="#"
+                            onclick="openModal('🥊 Combat','MMA & Combat Series','https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1');return false;">MMA
+                            & Combat</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Read</div>
+                <ul class="footer-links">
+                    <li><a href="#"
+                            onclick="openModal('📰 Articles','Latest Articles — JDM × BOC','https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1');return false;">Latest
+                            Articles</a></li>
+                    <li><a href="#"
+                            onclick="openModal('🎯 Opinion','Opinion & Hot Takes','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1');return false;">Opinion</a>
+                    </li>
+                    <li><a href="#"
+                            onclick="openModal('🏍️ Motors','JDM & Car Culture','https://www.youtube.com/embed/7wtfhZwyrcc?autoplay=1');return false;">Motors</a>
+                    </li>
+                    <li><a href="#"
+                            onclick="openModal('💪 Fitness','Training & Performance','https://www.youtube.com/embed/hVimVzgtD6w?autoplay=1');return false;">Fitness</a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="#"
+                            onclick="openModal('👋 About','About JDM × BOC','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1');return false;">About
+                            Us</a></li>
+                    <li><a href="#"
+                            onclick="openModal('📬 Contact','Contact JDM × BOC','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1');return false;">Contact</a>
+                    </li>
+                    <li><a href="#"
+                            onclick="openModal('💼 Advertise','Partner With JDM × BOC','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1');return false;">Advertise</a>
+                    </li>
+                    <li><a href="#" onclick="return false;">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2025 JDM × BOC. All rights reserved.</div>
+            <div class="social-links">
+                <a href="#" class="social-btn"
+                    onclick="openModal('𝕏 Twitter','Follow JDM × BOC on X','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1');return false;">𝕏</a>
+                <a href="#" class="social-btn"
+                    onclick="openModal('in LinkedIn','JDM × BOC on LinkedIn','https://www.youtube.com/embed/5Is8_3cHEJ4?autoplay=1');return false;">in</a>
+                <a href="#" class="social-btn"
+                    onclick="openModal('▶ YouTube','JDM × BOC on YouTube','https://www.youtube.com/embed/PKtnafFtfEo?autoplay=1');return false;">▶</a>
+                <a href="#" class="social-btn"
+                    onclick="openModal('◎ Instagram','JDM × BOC on Instagram','https://www.youtube.com/embed/videoseries?list=PLx65qkgCWNJIgq1xVo_zTZGT7GJnXCRa3&autoplay=1');return false;">◎</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MUSIC PLAYER -->
+    <div class="music-player">
+        <button class="play-pause-btn" id="playPauseBtn" onclick="toggleMusic()">
+            <svg id="iconPlay" viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <svg id="iconPause" viewBox="0 0 24 24" style="display:none">
+                <rect x="6" y="4" width="4" height="16" />
+                <rect x="14" y="4" width="4" height="16" />
+            </svg>
+        </button>
+        <div class="music-info">
+            <div class="music-title">JDM × BOC Vibes</div>
+            <div class="music-sub">Background Music</div>
+        </div>
+        <div class="music-waves paused" id="musicWaves">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+        </div>
+    </div>
+
+    <script>
+        // CURSOR
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        (function tick() { cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(tick); })();
+        document.querySelectorAll('a,button,.cat-card,.podcast-card,.article-row,.trending-item,.playlist-item,.hero-card').forEach(el => {
+            el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.2)'; cursor.style.background = 'var(--pink-light)'; cursor.style.outline = '2px solid var(--pink-deep)'; });
+            el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; cursor.style.background = 'var(--pink-deep)'; cursor.style.outline = 'none'; });
+        });
+
+        // AUDIO
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSound = document.getElementById('clickSound');
+        let isPlaying = false;
+        function playClick() { try { clickSound.currentTime = 0; clickSound.play(); } catch (e) { } }
+        function toggleMusic() { playClick(); if (isPlaying) { bgMusic.pause(); document.getElementById('iconPlay').style.display = ''; document.getElementById('iconPause').style.display = 'none'; document.getElementById('musicWaves').classList.add('paused'); } else { bgMusic.play().catch(() => { }); document.getElementById('iconPlay').style.display = 'none'; document.getElementById('iconPause').style.display = ''; document.getElementById('musicWaves').classList.remove('paused'); } isPlaying = !isPlaying; }
+        document.querySelectorAll('a,button,.cat-card,.podcast-card,.article-row,.trending-item,.playlist-item,.hero-card').forEach(el => { el.addEventListener('click', playClick); });
+
+        // MODAL
+        const backdrop = document.getElementById('modalBackdrop');
+        const iframe = document.getElementById('modalIframe');
+        function openModal(tag, title, src) {
+            playClick();
+            document.getElementById('modalTag').textContent = tag;
+            document.getElementById('modalTitle').textContent = title;
+            iframe.src = src;
+            backdrop.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            playClick();
+            backdrop.classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => { iframe.src = ''; }, 360);
+        }
+        function handleBackdropClick(e) { if (e.target === backdrop) closeModal(); }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        function switchVideo(el, src, tag, title) {
+            playClick();
+            document.querySelectorAll('.playlist-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('modalTag').textContent = tag;
+            document.getElementById('modalTitle').textContent = title;
+            iframe.src = src;
+        }
+    </script>
+</body>
+
+</html>
